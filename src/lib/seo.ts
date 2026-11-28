@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://udaradev.me';
+export const SITE_URL = 'https://udarakavishka.com';
 export const SITE_NAME = 'Udara Nalawansa Portfolio';
 export const PERSON_NAME = 'Udara Nalawansa';
 export const PERSON_ID = `${SITE_URL}/#person`;

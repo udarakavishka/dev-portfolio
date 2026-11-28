@@ -29,7 +29,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           fontFamily: 'Arial',
         }}
       >
-        <div style={{ fontSize: 28, color: '#ebbcba' }}>udaradev.me/blog</div>
+        <div style={{ fontSize: 28, color: '#ebbcba' }}>udarakavishka.com/blog</div>
         <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.1 }}>{post?.title ?? 'Blog'}</div>
         <div style={{ fontSize: 30, color: '#9ccfd8' }}>{PERSON_NAME}</div>
       </div>

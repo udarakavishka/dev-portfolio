@@ -2,7 +2,7 @@
 
 A modern, professional portfolio website for DevOps engineers, featuring a Linux tiling window manager (Hyperland) aesthetic with terminal-inspired design elements.
 
-**🚀 Live Demo:** [udaradev.me](https://udaradev.me)
+**🚀 Live Demo:** [udarakavishka.com](https://udarakavishka.com)
 
 ## 🌟 Features
 
@@ -172,7 +172,7 @@ npm run lint         # Run ESLint
 
 ### Cloudflare Workers
 
-The site runs on [Cloudflare Workers](https://workers.cloudflare.com) through [OpenNext](https://opennext.js.org/cloudflare) and is live at [udaradev.me](https://udaradev.me).
+The site runs on [Cloudflare Workers](https://workers.cloudflare.com) through [OpenNext](https://opennext.js.org/cloudflare) and is live at [udarakavishka.com](https://udarakavishka.com).
 
 - **Automatic:** the GitHub Actions workflow in `.github/workflows/ci.yml` lints, type-checks and builds every pull request and push to `main`.
   - **Pull requests** upload a preview version of the Worker (alias `pr-<number>`) and post its URL as a PR comment. Production is not touched.
