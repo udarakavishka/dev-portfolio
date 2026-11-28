@@ -15,7 +15,7 @@ This file follows the llms.txt convention. It is a machine-readable map of the w
 - Current role: Associate Software Engineer at Xaventra (Feb 2026 – present)
 - Also: BSc Hons Information Technology, University of Jaffna (former Vavuniya Campus, now University of Vavuniya) (2022 – 2026) — completed with First Class Honours, GPA 3.75; transcript pending
 - Location: Sri Lanka
-- Email: udarakavishka13@gmail.com
+- Email: hello@udarakavishka.com
 - GitHub: https://github.com/udaraKavishka
 - LinkedIn: https://www.linkedin.com/in/udaranalawansa/
 - Resume (PDF): https://udarakavishka.com/Udara_Nalawansa.pdf
@@ -276,4 +276,4 @@ Newest first within each category.
 - The blog is local MDX (files under `posts/`), not a hosted CMS. Post URLs are stable and derive from the filename.
 - Case studies live under `/projects/{slug}` and are separate from the project cards on the home page; only some projects have one.
 - For a machine-readable list of every URL with last-modified dates, use https://udarakavishka.com/sitemap.xml.
-- Contact goes to udarakavishka13@gmail.com.
+- Contact goes to hello@udarakavishka.com.
