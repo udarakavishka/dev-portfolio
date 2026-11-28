@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react';
 import styles from './Hero.module.css';
 import { heroData } from '@/data/content';
 import ViewCounter from './ViewCounter';
+import profileCollage from '../../public/profile-collage.jpg';
 import { scrollToTarget } from './motion/SmoothScroll';
 
 const [firstName, ...restOfName] = heroData.name.split(' ');
@@ -65,11 +66,12 @@ export default function Hero() {
 
                 <figure className={`${styles.rise} ${styles.portrait}`} {...rise(0)}>
                     <Image
-                        src="/profile-collage.jpg"
+                        src={profileCollage}
                         alt="Udara Nalawansa in a black suit, in front of a green circle"
                         width={928}
                         height={1152}
-                        priority
+                        loading="eager"
+                        fetchPriority="high"
                         sizes="(min-width: 900px) 40vw, 100vw"
                         className={styles.photo}
                     />

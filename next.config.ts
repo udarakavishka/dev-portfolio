@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  experimental: {
+    inlineCss: true,
+  },
+  async redirects() {
+    return ["about", "projects", "research", "experience", "contact"].map((section) => ({
+      source: `/${section}`,
+      destination: `/#${section}`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },

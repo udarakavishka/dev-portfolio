@@ -97,6 +97,7 @@ type ProfilePageSchemaProps = {
     title: string;
     slug: string;
     date?: string;
+    mainImage?: string;
   }>;
 };
 
@@ -115,7 +116,6 @@ export function ProfilePageSchema({ projects, posts = [] }: ProfilePageSchemaPro
     isPartOf: {
       "@id": WEBSITE_ID
     },
-    // ProfilePage wants a full ISO 8601 datetime; post dates are date-only.
     ...(dateModified && { dateModified: new Date(dateModified).toISOString() }),
     // The full Person node is emitted by PersonSchema; reference it here.
     mainEntity: { "@id": PERSON_ID },
@@ -135,7 +135,8 @@ export function ProfilePageSchema({ projects, posts = [] }: ProfilePageSchemaPro
           "@type": "BlogPosting",
           headline: post.title,
           url: absoluteUrl(`/blog/${post.slug}`),
-          datePublished: post.date,
+          image: post.mainImage ? absoluteUrl(post.mainImage) : absoluteUrl(`/blog/${post.slug}/opengraph-image`),
+          ...(post.date && { datePublished: new Date(post.date).toISOString() }),
           author: { "@id": PERSON_ID }
         }))
     ]
@@ -161,7 +162,7 @@ export function ArticleSchema({ title, publishedAt, modifiedAt, excerpt, imageUr
     "@id": `${absoluteUrl(`/blog/${slug}`)}#article`,
     headline: title,
     description: excerpt || title,
-    datePublished: publishedAt,
+    datePublished: new Date(publishedAt).toISOString(),
     author: {
       "@type": "Person",
       "@id": PERSON_ID,
@@ -176,7 +177,7 @@ export function ArticleSchema({ title, publishedAt, modifiedAt, excerpt, imageUr
       "@id": absoluteUrl(`/blog/${slug}`)
     },
     ...(tags?.length && { keywords: tags.join(", ") }),
-    ...(modifiedAt && { dateModified: modifiedAt }),
+    ...(modifiedAt && { dateModified: new Date(modifiedAt).toISOString() }),
   };
 
   return <JsonLd schema={schema} />;
@@ -288,7 +289,7 @@ export function ResearchSchema({ title, excerpt, date, institution, slug }: Rese
     description: excerpt || title,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    ...(date && { datePublished: date }),
+    ...(date && { datePublished: new Date(date).toISOString() }),
     ...(institution && { sourceOrganization: { "@type": "CollegeOrUniversity", name: institution } }),
     author: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID }

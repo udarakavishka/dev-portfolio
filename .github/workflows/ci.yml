@@ -44,7 +44,7 @@ jobs:
         run: npm run lint
 
       - name: Type check
-        run: npx tsc --noEmit
+        run: npx next typegen && npx tsc --noEmit
 
       - name: Build for Cloudflare Workers
         run: npx opennextjs-cloudflare build

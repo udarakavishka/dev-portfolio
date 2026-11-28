@@ -16,7 +16,7 @@ export function scrollToTarget(target: string | HTMLElement) {
     if (!el) return false;
     const lenis = window.__lenis;
     if (lenis) {
-        lenis.scrollTo(el, { offset: -72, duration: 1.1 });
+        lenis.scrollTo(el, { duration: 1.1 });
     } else {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -38,10 +38,24 @@ export default function SmoothScroll() {
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
 
+        const hashTarget = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        let hashTimer: number | undefined;
+        const alignToHash = () => {
+            window.clearTimeout(hashTimer);
+            window.removeEventListener('scrollend', alignToHash);
+            if (hashTarget) lenis.scrollTo(hashTarget, { immediate: true, force: true });
+        };
+        if (hashTarget) {
+            window.addEventListener('scrollend', alignToHash);
+            hashTimer = window.setTimeout(alignToHash, 1500);
+        }
+
         // Fonts shift line heights; re-measure pinned sections once they settle.
         document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
         return () => {
+            window.clearTimeout(hashTimer);
+            window.removeEventListener('scrollend', alignToHash);
             gsap.ticker.remove(tick);
             lenis.destroy();
             delete window.__lenis;

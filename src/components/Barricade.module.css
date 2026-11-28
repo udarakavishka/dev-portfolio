@@ -22,20 +22,31 @@
 }
 
 .stripes {
-    background: repeating-linear-gradient(-45deg, var(--tape) 0 10px, transparent 10px 20px);
-    background-size: 28.28px 28.28px;
+    position: relative;
+    overflow: hidden;
     opacity: 0.85;
-    animation: crawl 24s linear infinite;
 }
 
-.stripes:last-child {
+.stripes::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -28.28px;
+    width: calc(100% + 28.28px);
+    background: repeating-linear-gradient(-45deg, var(--tape) 0 10px, transparent 10px 20px);
+    background-size: 28.28px 28.28px;
+    animation: crawl 2.4s linear infinite;
+}
+
+.stripes:last-child::before {
     animation-direction: reverse;
 }
 
 /* Very slow drift so the tape feels alive without pulling the eye */
 @keyframes crawl {
     to {
-        background-position: 282.8px 0;
+        transform: translateX(28.28px);
     }
 }
 
@@ -59,7 +70,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stripes {
+    .stripes::before {
         animation: none;
     }
 }

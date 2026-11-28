@@ -14,10 +14,12 @@ export default function ScrollReveal() {
         const root = document.documentElement;
         const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-revealed])'));
 
-        items.forEach((el) => {
+        const viewportH = window.innerHeight;
+        const onScreen = items.filter((el) => {
             const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) el.setAttribute('data-revealed', '');
+            return rect.top < viewportH && rect.bottom > 0;
         });
+        onScreen.forEach((el) => el.setAttribute('data-revealed', ''));
         root.classList.add('reveal-ready');
 
         const observer = new IntersectionObserver(
