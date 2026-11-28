@@ -115,7 +115,8 @@ export function ProfilePageSchema({ projects, posts = [] }: ProfilePageSchemaPro
     isPartOf: {
       "@id": WEBSITE_ID
     },
-    ...(dateModified && { dateModified }),
+    // ProfilePage wants a full ISO 8601 datetime; post dates are date-only.
+    ...(dateModified && { dateModified: new Date(dateModified).toISOString() }),
     // The full Person node is emitted by PersonSchema; reference it here.
     mainEntity: { "@id": PERSON_ID },
     hasPart: [
