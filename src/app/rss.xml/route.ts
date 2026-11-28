@@ -51,7 +51,7 @@ export function GET() {
     <link>${absoluteUrl('/blog')}</link>
     <description>${escapeXml(defaultDescription)}</description>
     <language>en</language>
-    <managingEditor>hello@udaradev.me (${escapeXml(PERSON_NAME)})</managingEditor>
+    <managingEditor>udarakavishka13@gmail.com (${escapeXml(PERSON_NAME)})</managingEditor>
 ${lastBuildDate ? `    <lastBuildDate>${lastBuildDate}</lastBuildDate>` : ''}
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}

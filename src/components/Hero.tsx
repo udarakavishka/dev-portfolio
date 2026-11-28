@@ -39,7 +39,7 @@ export default function Hero() {
                 </span>
                 <span className={styles.metaRight}>
                     <ViewCounter />
-                    <b>udaradev.me</b>
+                    <b>udarakavishka.com</b>
                 </span>
             </div>
 

@@ -51,7 +51,7 @@ export const heroData = {
     socialLinks: [
         { icon: Github, href: 'https://github.com/udaraKavishka', label: 'GitHub' },
         { icon: Linkedin, href: 'https://www.linkedin.com/in/udaranalawansa/', label: 'LinkedIn' },
-        { icon: Mail, href: 'mailto:hello@udaradev.me', label: 'Email' },
+        { icon: Mail, href: 'mailto:udarakavishka13@gmail.com', label: 'Email' },
     ]
 };
 
@@ -198,7 +198,7 @@ export const projectsData: ProjectItem[] = [
         description: 'A text paraphrasing tool that enables sentence by sentence editing with efficient processing and a clean, user friendly interface for improving written content.',
         techStack: ['React', 'TypeScript', 'Vite', 'Tailwind', 'shadcn/ui', 'Python', 'Flask', 'Supabase'],
         githubUrl: 'https://github.com/udaraKavishka/ParaWrite',
-        liveUrl: 'https://parawrite.udaradev.me',
+        liveUrl: 'https://parawrite.udarakavishka.com',
         caseStudySlug: 'parawrite',
     },
     {
@@ -209,7 +209,7 @@ export const projectsData: ProjectItem[] = [
         description: 'A modern, professional portfolio website showcasing my skills, projects, and experience as a DevOps engineer, built with Next.js and deployed on Cloudflare Workers.',
         techStack: ['Next.js', 'React', 'TypeScript', 'CSS Modules', 'Cloudflare Workers'],
         githubUrl: 'https://github.com/udaraKavishka/dev-portfolio',
-        liveUrl: 'https://udaradev.me',
+        liveUrl: 'https://udarakavishka.com',
         caseStudySlug: 'portfolio-website',
     },
     // {
@@ -600,7 +600,7 @@ export const contactData = {
     socialLinks: [
         { icon: Github, href: 'https://github.com/udaraKavishka', label: 'GitHub' },
         { icon: Linkedin, href: 'https://www.linkedin.com/in/udaranalawansa/', label: 'LinkedIn' },
-        { icon: Mail, href: 'mailto:hello@udaradev.me', label: 'Email' },
+        { icon: Mail, href: 'mailto:udarakavishka13@gmail.com', label: 'Email' },
         { icon: Facebook, href: 'https://web.facebook.com/udara.nalawansa/', label: 'Facebook' },
         { icon: Instagram, href: 'https://instagram.com/_udara27', label: 'Instagram' },
     ]

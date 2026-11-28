@@ -25,7 +25,7 @@ export default function Image() {
         }}
       >
         <div style={{ fontSize: 28, color: '#ebbcba', marginBottom: 28 }}>
-          udaradev.me
+          udarakavishka.com
         </div>
         <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>
           {PERSON_NAME}
