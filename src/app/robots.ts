@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
 
-// Keep /_next/ crawlable: Googlebot needs the CSS and JS chunks to render pages.
 const disallowedPaths = ['/api/'];
 
 // AI search and user-triggered fetchers may read and cite the site; model-training crawlers may not.

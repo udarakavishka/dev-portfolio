@@ -320,7 +320,6 @@
         grid-template-columns: auto minmax(0, 1fr);
     }
 
-    /* The domain is long enough to collide with the coordinates; let it drop under the view count */
     .metaRight {
         flex-wrap: wrap;
         gap: 0.25rem 0.75rem;
