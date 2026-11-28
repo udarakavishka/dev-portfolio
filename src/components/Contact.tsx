@@ -14,7 +14,7 @@ const FIELDS = [
 type FieldName = (typeof FIELDS)[number]['name'];
 type Stage = 'idle' | 'running' | 'done' | 'failed';
 
-const EMAIL = 'udarakavishka13@gmail.com';
+const EMAIL = 'hello@udarakavishka.com';
 
 export default function Contact() {
     const [formData, setFormData] = useState<Record<FieldName, string>>({ name: '', email: '', message: '' });

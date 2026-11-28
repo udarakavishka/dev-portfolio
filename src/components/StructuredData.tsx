@@ -27,7 +27,7 @@ export function PersonSchema() {
     name: PERSON_NAME,
     alternateName: "Udara Kavishka Nalawansa",
     url: SITE_URL,
-    email: "udarakavishka13@gmail.com",
+    email: "hello@udarakavishka.com",
     image: absoluteUrl('/profile.jpg'),
     jobTitle: "Associate Software Engineer",
     worksFor: {
