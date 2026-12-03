@@ -15,6 +15,14 @@ const lastName = restOfName.join(' ');
 // instead of waiting for hydration (they are the page's LCP elements).
 const rise = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
+// Name letters rise one by one on load, still pure CSS so they paint with the HTML.
+const letters = (word: string, start: number) =>
+    [...word].map((char, i) => (
+        <span key={i} className={styles.char} style={{ animationDelay: `${start + i * 0.04}s` }}>
+            {char}
+        </span>
+    ));
+
 // Cyber brutalist poster: giant condensed name on the left, the collage portrait on the right,
 // and a cream "introduction" card under the portrait.
 export default function Hero() {
@@ -50,15 +58,15 @@ export default function Hero() {
                         <span>{roles[0]}</span>
                         <span>{roles[1]}</span>
                     </p>
-                    <h1 className={styles.name}>
-                        <span className={`${styles.rise} ${styles.first}`} {...rise(0)}>
-                            {firstName}
+                    <h1 className={styles.name} aria-label={heroData.name}>
+                        <span className={styles.first} aria-hidden="true">
+                            {letters(firstName, 0.05)}
                         </span>
-                        <span className={`${styles.rise} ${styles.last}`} {...rise(0.08)}>
-                            {lastName}
+                        <span className={styles.last} aria-hidden="true">
+                            {letters(lastName, 0.05 + firstName.length * 0.04)}
                         </span>
                     </h1>
-                    <p className={`${styles.rise} ${styles.portfolio}`} {...rise(0.16)}>
+                    <p className={`${styles.rise} ${styles.portfolio}`} {...rise(0.7)}>
                         Portfolio
                         <ArrowUpRight className={styles.portfolioArrow} aria-hidden="true" />
                     </p>

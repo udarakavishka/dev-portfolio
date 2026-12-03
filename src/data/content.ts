@@ -401,12 +401,16 @@ interface ResearchItem {
     slug: string;
     // Cover image shown on the home page card and the detail page
     cover: string;
+    // Where the paper was presented / published, shown on the home page card
+    publication?: string;
+    // Conference photos, shown as a strip on the home page card
+    media?: EducationMediaItem[];
 }
 
 export const researchData: ResearchItem[] = [
     {
         title: 'Undergraduate Research (BSc Hons IT)',
-        focus: 'Adaptive CPU auto scaling using hybrid neural networks and continual learning within Kubernetes orchestration',
+        focus: 'Adaptive CPU auto-scaling using hybrid neural networks and continual learning in Kubernetes orchestration',
         institution: 'University of Jaffna (former Vavuniya Campus, now University of Vavuniya)',
         period: '2025 - 2026',
         highlights: [
@@ -418,6 +422,13 @@ export const researchData: ResearchItem[] = [
         slug: 'adaptive-cpu-autoscaling',
         // Home card image, sized to the card's cover box; the research page keeps cover.png
         cover: '/research/adaptive-cpu-autoscaling/card.png',
+        publication: 'Presented and published at the 11th International Conference on Advances in Technology and Computing (ICATC) 2026, Faculty of Computing and Technology, University of Kelaniya, 3 Dec 2026.',
+        media: [
+            { title: 'Presenting the paper at ICATC 2026, University of Kelaniya', src: '/research/adaptive-cpu-autoscaling/icatc-2026-title-slide.jpg' },
+            { title: 'Presenting the background to the ICATC 2026 session panel', src: '/research/adaptive-cpu-autoscaling/icatc-2026-presenting.jpg' },
+            { title: 'ICATC 2026 presenter badge and conference pack', src: '/research/adaptive-cpu-autoscaling/icatc-2026-presenter-badge.jpg' },
+            { title: 'ICATC 2026 certificate of presentation', src: '/research/adaptive-cpu-autoscaling/icatc-2026-certificate.jpg' },
+        ],
     },
 ];
 

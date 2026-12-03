@@ -28,6 +28,12 @@ export default function Research() {
                                 </div>
                                 <h3 className={styles.focus}>{item.focus}</h3>
                                 <p className={styles.inst}>{item.institution}</p>
+                                {item.publication && (
+                                    <p className={styles.publication}>
+                                        <span className={styles.badge}>Published / ICATC 2026</span>
+                                        <span>{item.publication}</span>
+                                    </p>
+                                )}
                                 <p className={styles.label}>Contributions</p>
                                 <ol className={styles.findings}>
                                     {item.highlights.map((highlight, index) => (
@@ -50,17 +56,38 @@ export default function Research() {
                                     <ArrowUpRight size={16} aria-hidden="true" />
                                 </span>
                             </div>
-                            <figure className={styles.figure}>
-                                <Image
-                                    src={item.cover}
-                                    alt=""
-                                    width={1294}
-                                    height={1130}
-                                    sizes="(max-width: 900px) 100vw, 420px"
-                                    className={styles.image}
-                                />
-                                <figcaption>Fig. 1 / {item.slug}</figcaption>
-                            </figure>
+                            <div className={styles.visuals}>
+                                <figure className={styles.figure}>
+                                    <Image
+                                        src={item.cover}
+                                        alt=""
+                                        width={1294}
+                                        height={1130}
+                                        sizes="(max-width: 900px) 100vw, 420px"
+                                        className={styles.image}
+                                    />
+                                    <figcaption>Fig. 1 / {item.slug}</figcaption>
+                                </figure>
+                                {item.media && item.media.length > 0 && (
+                                    <figure className={styles.figure}>
+                                        <ul className={styles.media}>
+                                            {item.media.map((photo) => (
+                                                <li key={photo.src}>
+                                                    <Image
+                                                        src={photo.src}
+                                                        alt={photo.title}
+                                                        width={400}
+                                                        height={400}
+                                                        sizes="(max-width: 700px) 25vw, 110px"
+                                                        className={styles.thumb}
+                                                    />
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <figcaption>Fig. 2 / ICATC 2026, University of Kelaniya</figcaption>
+                                    </figure>
+                                )}
+                            </div>
                         </Link>
                     ))}
                 </div>
